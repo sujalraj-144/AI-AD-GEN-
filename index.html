@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AdGen - AI Powered Ad Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ["Quicksand", "sans-serif"],
+              body: ["Poppins", "sans-serif"],
+            },
+            colors: {
+              lavender: "hsl(270, 60%, 80%)",
+              "baby-pink": "hsl(340, 70%, 85%)",
+              "sky-blue": "hsl(200, 80%, 85%)",
+              "mint-green": "hsl(160, 50%, 80%)",
+              peach: "hsl(20, 80%, 85%)",
+              cream: "hsl(45, 80%, 92%)",
+              primary: "hsl(280, 60%, 70%)",
+              secondary: "hsl(200, 80%, 85%)",
+              background: "hsl(270, 30%, 98%)",
+              foreground: "hsl(270, 50%, 20%)",
+              card: "rgba(255, 255, 255, 0.6)",
+            },
+            animation: {
+              float: "float 8s ease-in-out infinite",
+              "glow-pulse": "glow-pulse 3s ease-in-out infinite",
+              "slide-up": "slide-up 0.6s ease-out forwards",
+              "spin-slow": "spin 20s linear infinite",
+              marquee: "marquee 40s linear infinite",
+              "marquee-reverse": "marquee-reverse 40s linear infinite",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0) rotate(0deg)" },
+                "50%": { transform: "translateY(-20px) rotate(5deg)" },
+              },
+              "glow-pulse": {
+                "0%, 100%": {
+                  boxShadow:
+                    "0 0 20px hsl(280 60% 70% / 0.4), 0 0 40px hsl(280 60% 70% / 0.2)",
+                },
+                "50%": {
+                  boxShadow:
+                    "0 0 30px hsl(280 60% 70% / 0.6), 0 0 60px hsl(280 60% 70% / 0.3)",
+                },
+              },
+              "slide-up": {
+                from: { opacity: "0", transform: "translateY(30px)" },
+                to: { opacity: "1", transform: "translateY(0)" },
+              },
+              marquee: {
+                "0%": { transform: "translateX(0%)" },
+                "100%": { transform: "translateX(-100%)" },
+              },
+              "marquee-reverse": {
+                "0%": { transform: "translateX(-100%)" },
+                "100%": { transform: "translateX(0%)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --background: 270 30% 98%;
+        --foreground: 270 50% 20%;
+        --primary: 280 60% 70%;
+      }
+      body {
+        background-color: hsl(var(--background));
+        color: hsl(var(--foreground));
+        font-family: 'Poppins', sans-serif;
+        overflow-x: hidden;
+      }
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Quicksand', sans-serif;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+      }
+      .glass-card-strong {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, hsl(270, 60%, 60%), hsl(340, 70%, 60%), hsl(200, 80%, 60%));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .neon-glow-lavender {
+        box-shadow: 0 0 20px hsl(270 60% 70% / 0.5), 0 0 40px hsl(270 60% 70% / 0.3);
+      }
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: hsl(280, 60%, 80%);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: hsl(280, 60%, 70%);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.31.0",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.10.1"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+  </body>
+</html>
